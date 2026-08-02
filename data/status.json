@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "machine_health_level": "healthy",
+    "machine_health_label": "运行正常",
+    "active_task_count": 2,
+    "today_completed_count": 3,
+    "attention_count": 0
+  },
+  "health": {
+    "level": "healthy",
+    "summary": "演示数据：本机没有持续高负荷。"
+  },
+  "freshness": {
+    "machine": { "age_seconds": 1, "state": "fresh" },
+    "projects": { "age_seconds": 4, "state": "fresh" },
+    "results": { "age_seconds": 15, "state": "fresh" }
+  },
+  "machine": {
+    "uptime_seconds": 86400,
+    "heavy_task_count": 1,
+    "cpu": { "current_percent": 28, "average_1m_percent": 31, "state": "normal" },
+    "memory": { "pressure_label": "normal", "used_bytes": 8589934592, "physical_total_bytes": 17179869184 },
+    "collected_at": "2026-08-02T10:00:00Z"
+  },
+  "storage": {
+    "internal": { "available_bytes": 536870912000, "space_state": "normal" },
+    "ai_data": { "mounted": true, "available_bytes": 1099511627776, "state": "normal" }
+  },
+  "projects": [
+    {
+      "project_id": "example-dashboard",
+      "display_name": "示例项目：仪表盘",
+      "ledger_state": "verified",
+      "pulse_available": true,
+      "status": "in_progress",
+      "current_work": "整理公开版使用说明",
+      "latest_result": "已生成可运行的演示页面",
+      "active_task_count": 1
+    },
+    {
+      "project_id": "example-automation",
+      "display_name": "示例项目：自动化",
+      "ledger_state": "verified",
+      "pulse_available": true,
+      "status": "complete",
+      "current_work": "等待下一次计划任务",
+      "latest_result": "最近一次检查通过",
+      "active_task_count": 0
+    }
+  ],
+  "events": [
+    {
+      "event_id": "demo-1",
+      "time": "2026-08-02T09:55:00Z",
+      "project_id": "example-dashboard",
+      "event_type": "completed",
+      "title": "演示页面已加载"
+    }
+  ],
+  "attention": [],
+  "history": { "recent": [], "day": [] }
+}

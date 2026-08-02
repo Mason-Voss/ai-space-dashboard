@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>AI Space Dashboard</title>
+  <meta name="description" content="A private, read-only dashboard for local AI workspaces.">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="theme-day">
+  <div class="dashboard-shell">
+    <header class="topbar">
+      <div class="topbar-main">
+        <h1>AI Space</h1>
+        <button class="top-health status-unknown" id="topHealth" type="button" aria-label="查看机器健康详情">
+          AI Space Dashboard：读取中
+        </button>
+        <div class="clock-block" aria-live="polite">
+          <span>现在</span>
+          <strong id="clock">--:--</strong>
+        </div>
+      </div>
+      <div class="topbar-sub">
+        <strong class="headline-summary" id="headlineSummary">正在读取任务、成果与风险</strong>
+        <div class="freshness-strip" aria-label="数据新鲜度">
+          <span id="machineFreshness">机器数据：读取中</span>
+          <span id="projectFreshness">项目动态：读取中</span>
+          <span id="resultFreshness">最近成果：读取中</span>
+        </div>
+        <div class="theme-switch" aria-label="显示模式">
+          <button type="button" data-theme="day">亮</button>
+          <button type="button" data-theme="night">暗</button>
+          <button type="button" data-theme="auto">自动</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="connection-ribbon hidden" id="connectionRibbon" role="alert">
+      仪表盘连接中断，页面保留最近一次数据
+    </div>
+
+    <main class="dashboard-main">
+      <div class="dashboard-upper">
+        <section class="projects-panel panel" aria-labelledby="projectsTitle">
+          <div class="section-head">
+            <h2 id="projectsTitle">项目脉搏</h2>
+            <button class="all-projects-button" id="allProjectsButton" type="button">全部项目</button>
+          </div>
+          <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <aside class="status-column" aria-label="机器与存储状态">
+          <button class="machine-overview status-unknown" id="machineOverview" type="button">
+            <span class="card-kicker">机器健康</span>
+            <strong id="machineHealthLabel">数据不可用</strong>
+            <span id="machineHealthSummary">等待第一次真实采集</span>
+            <small id="machineWorkSummary">持续工作 -- · 重任务 --</small>
+            <div class="machine-health-facts">
+              <span>CPU <b id="cpuValue">--</b><em id="cpuNote">近1分钟 --</em></span>
+              <span>内存 <b id="memoryValue">--</b><em id="memoryNote">已用 --</em></span>
+            </div>
+          </button>
+
+          <div class="metric-grid">
+            <section class="storage-card" aria-label="存储空间">
+              <span class="card-kicker">存储空间</span>
+              <div class="storage-items">
+                <button class="storage-item" id="internalStorageCard" type="button">
+                  <span>内置盘</span>
+                  <strong id="internalValue">--</strong>
+                  <small id="internalNote">剩余待核验</small>
+                </button>
+                <button class="storage-item" id="aiDataCard" type="button">
+                  <span>数据盘</span>
+                  <strong id="aiDataValue">--</strong>
+                  <small id="aiDataNote">剩余待核验</small>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <button class="attention-card" id="attentionCard" type="button">
+            <span class="card-kicker">需要我处理</span>
+            <strong id="attentionTitle">暂无需要处理的事项</strong>
+            <span id="attentionSummary">出现阻断或风险时会在这里提示</span>
+          </button>
+        </aside>
+      </div>
+
+      <section class="events-panel panel" aria-labelledby="eventsTitle">
+        <div class="section-head events-head">
+          <h2 id="eventsTitle">最近变化</h2>
+          <button id="allEventsButton" type="button">查看全部</button>
+        </div>
+        <div class="events-list" id="eventsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="detail-overlay hidden" id="detailOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle">
+    <div class="detail-panel">
+      <header class="detail-header">
+        <div>
+          <span id="detailEyebrow">只读详情</span>
+          <h2 id="detailTitle">详情</h2>
+        </div>
+        <button class="detail-close" id="detailClose" type="button" aria-label="关闭详情">关闭</button>
+      </header>
+      <div class="detail-body" id="detailBody" tabindex="0"></div>
+    </div>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
